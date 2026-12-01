@@ -88,3 +88,8 @@ To test a new idea, add a `Strategy(...)` line to `STRATEGIES` in
   (`data/market/nifty_1min_combined.csv` = user 1-min file + Yahoo for the new days; matches within ~1 point on overlap days).
 - `scripts/38_final_grid.py` / `39_final_read.py`: strikes from the live 15:14 Nifty for every component and variant.
 - `scripts/40_final_plans.py`: month-wise progress from Sep 2025 for complete weekly plans; chart `results/charts/final_plans_equity.png`.
+
+## Loss-reduction study (Dec 2026, data to 30 Nov)
+- `scripts/43_loss_reduction.py` / `44_loss_reduction_read.py`: wider strikes, delta-based strikes (per-strike implied vol), VIX / move /
+  richness filters, Monday wings, VIX-scaled width; three eras. Result: Friday call 1.5xS / put 1.25xS (fewer big losses, similar profit)
+  and skipping the Monday trade when India VIX > 1.1x its 20-day average. Summary in results/manual/loss_reduction_summary.txt.
