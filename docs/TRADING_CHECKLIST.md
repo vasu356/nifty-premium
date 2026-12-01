@@ -92,12 +92,22 @@ Strikes are in steps of 50. Round to the nearest 50; if exactly halfway, take th
 ## B. Friday and Monday formula strangle
 
 1. **Trend centre** = Nifty + 0.15 × (Nifty now − Nifty close 5 trading days ago).
-2. **Friday:** call strike = centre + **0.75** × S. Put strike = centre − 1.0 × S. Round each to the nearest 50.
-   **Monday:** call strike = centre + **0.5** × S (slightly closer). Put strike = centre − 1.0 × S.
-   - Why Monday is different (`scripts/37_grid_live_reading.py`, strikes from live 3:14 PM Nifty): the closer Monday call gained
-     +479, +157 and +114 points in the three periods (2021 to Aug 2025, Sep 2025 to Jul 2026, since Aug 2026), and +724 overall over 610 trades,
-     with a 96% chance the gain is real. On Fridays it made no difference. The cost is a slightly deeper drawdown (−731 against −641).
-3. **Sell 1 lot of each.**
+2. **Friday (updated 1 Dec 2026):** call strike = centre + **1.5** × S. Put strike = centre − **1.25** × S. Round each to the nearest 50.
+   - Why (`scripts/43_loss_reduction.py`): the old Friday strikes (0.75 / 1.0) lost mostly when Nifty rallied over the weekend.
+     The wider strikes made about the same total since 2021 (+1,971 against +2,045), cut trades losing over 100 points from 12 to 4,
+     and gave smaller drawdowns in every period. On Fri 27 Nov 2026 they would have lost −35.5 instead of −117.8.
+3. **Monday:** call strike = centre + **0.5** × S. Put strike = centre − 1.0 × S.
+   - **Skip the Monday trade if India VIX is more than 10% above its average of the last 20 trading days**
+     (VIX ÷ 20-day average VIX > 1.10).
+   - Why: since 2021 this skipped 45 Monday trades. Those trades averaged only +6 points, against +21 for the ones kept,
+     and included 9 of the big losses. Total profit stayed similar (+5,439 against +5,716), big losses fell from 28 to 19,
+     the worst trade improved from −511 to −384, and drawdowns were smaller in every period. Thresholds from 1.05 to 1.15 all
+     cut big losses; 1.10 is in the middle. It would have skipped the 5 and 12 Oct 2026 losses, but not 2 Nov or 20 Nov,
+     because VIX was not elevated then.
+   - The closer Monday call (0.5 instead of 0.75) is kept (`scripts/37_grid_live_reading.py`).
+4. **Since Sep 2025, Fri + Mon (`scripts/43`):** old rules +2,212, new rules **+2,533**. Trades losing over 100 points fell from
+   9 to 4, the worst trade improved from −486 to −248, and the max drawdown improved from −794 to −341.
+5. **Sell 1 lot of each.**
    - **Friday's position:** buy both back at Monday's close, even at a small loss. Testing showed that holding a losing Friday position into Tuesday made things worse.
    - **Monday's position:** sell at the close and hold into Tuesday's expiry. If a leg is in the money near the close, buy it back.
 
@@ -105,9 +115,9 @@ Strikes are in steps of 50. Round to the nearest 50; if exactly halfway, take th
 - Live Nifty at 3:14 PM was 25,139.95. The official close 5 trading days earlier (6 Nov) was 25,030.35,
   so centre = 25,139.95 + 0.15 × 109.6 = **25,156.4**.
 - S = 136.85 + 135.95 = 272.8.
-- Call target 25,156.4 + 204.6 = 25,361 → **sell 25350 CE at ₹62**.
-- Put target 25,156.4 − 272.8 = 24,884 → **sell 24900 PE at ₹46.8**.
-- On a Monday the call target would be centre + 0.5 × S instead.
+- With the old Friday rule (0.75 / 1.0): call 25,361 → 25350 CE, put 24,884 → 24900 PE.
+- **With the new Friday rule (1.5 / 1.25):** call 25,156.4 + 409.2 = 25,566 → **25550 CE**; put 25,156.4 − 341.0 = 24,815 → **24800 PE**.
+- On a Monday: call = centre + 0.5 × S, put = centre − 1.0 × S, unless VIX is more than 10% above its 20-day average (then skip).
 
 ## C. Weekly picture and sizing
 

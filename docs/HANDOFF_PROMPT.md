@@ -76,8 +76,8 @@ Round all strikes to the nearest 50; if exactly halfway, take the strike further
 
 | Trading days to expiry | Usual day | Trade | Strikes | Exit |
 |---|---|---|---|---|
-| 2 | Fri | Short strangle | call = centre + **0.75**×S, put = centre − **1.0**×S | Buy back at next day's close (Mon), even at a loss |
-| 1 | Mon | Short strangle | call = centre + **0.5**×S, put = centre − **1.0**×S | Hold into expiry. Until 4 Dec, buy back any leg near or in the money before 3:15 PM on expiry day; from 7 Dec, before 3:30 PM |
+| 2 | Fri | Short strangle | call = centre + **1.5**×S, put = centre − **1.25**×S (updated 1 Dec 2026, `scripts/43`) | Buy back at next day's close (Mon), even at a loss |
+| 1 | Mon | Short strangle (**skip if India VIX > 1.10 × its 20-day average**) | call = centre + **0.5**×S, put = centre − **1.0**×S | Hold into expiry. Until 4 Dec, buy back any leg near or in the money before 3:15 PM on expiry day; from 7 Dec, before 3:30 PM |
 | 4 | Wed | Short put only | put = Nifty − **2.5**×S | Hold to expiry, no stop |
 | 3 | Thu | Short put only | put = Nifty − **2.5**×S | Hold to expiry, no stop |
 | 5 | Tue (old expiry day) | Short put only (optional, later) | put = Nifty − 2.5×S | Hold to expiry |
@@ -126,6 +126,17 @@ Strikes from live 3:14 PM Nifty, NSE closing prices, charges included, 1 lot per
 - **Track record:** positive in every year 2021 to 2026, for every entry day.
 - **Risk:** mid-week value can briefly jump 25 to 45× (₹9 to ₹409 in Apr 2025). The worst final result was −331. The worst combined week (formula + puts) was −694 points (26 Sep to 3 Oct 2024).
 - **Tail risk:** there's no 2020-style crash in the data.
+
+## Update 1 Dec 2026 (loss reduction, `scripts/43_loss_reduction.py`, data to 30 Nov)
+
+- **Friday strikes widened** to call 1.5×S / put 1.25×S. Since 2021 the total is about the same (+1,971 against +2,045), trades
+  losing over 100 points fell from 12 to 4, and drawdowns were smaller in every period.
+- **Monday is skipped when India VIX > 1.10 × its 20-day average.** Big losses fell from 28 to 19, the worst trade improved from
+  −511 to −384, and the total is similar.
+- **Since Sep 2025, Fri + Mon:** old +2,212, new +2,533. Big losses fell from 9 to 4, the worst trade from −486 to −248, and the
+  max drawdown from −794 to −341.
+- **Rejected in this study:** delta-based strikes, Monday wings, VIX-level filters, skipping after big days, VIX-scaled width.
+- **Fri 27 Nov 2026 trade** (25850 CE / 25300 PE, old rule) lost −117.8 (Nifty +543 on 30 Nov). The new rule would have lost −35.5.
 
 ## Tested and rejected (don't redo unless asked)
 
