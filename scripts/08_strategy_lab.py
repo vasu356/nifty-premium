@@ -35,8 +35,8 @@ class Position:
 
 
 class Lab:
-    def __init__(self, start="2021-01-01", end=None):
-        op = pd.read_csv(os.path.join(ROOT, "data", "nifty_options_all.csv.gz"))
+    def __init__(self, start="2021-01-01", end=None, opt_file="nifty_options_all.csv.gz", idx_file="nifty_index.csv"):
+        op = pd.read_csv(os.path.join(ROOT, "data", opt_file))
         op = op[op.date >= start]
         if end:
             op = op[op.date <= end]
@@ -47,7 +47,7 @@ class Lab:
         op = op.merge(ex[["date", "expiry"]], on=["date", "expiry"])
         self.days = sorted(op.date.unique())
         self.pos = {d: i for i, d in enumerate(self.days)}
-        idx = pd.read_csv(os.path.join(ROOT, "data", "nifty_index.csv")).set_index("date")
+        idx = pd.read_csv(os.path.join(ROOT, "data", idx_file)).set_index("date")
         self.idx = idx
         self.spot = idx.close.to_dict()
         self.spot_open = idx.open.to_dict()
@@ -55,6 +55,7 @@ class Lab:
         self.exps = {d: sorted(g.expiry) for d, g in ex.groupby("date")}
         self.chain = {}
         cols = ["strike", "open", "high", "low", "close", "contracts", "oi"]
+        op = op.copy(); op[cols] = op[cols].astype(float).fillna(0.0)
         for (d, e, o), g in op.groupby(["date", "expiry", "opt"], sort=False):
             g = g.sort_values("strike")
             self.chain[(d, e, o)] = {c: g[c].values.astype(float) for c in cols}

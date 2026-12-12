@@ -93,3 +93,9 @@ To test a new idea, add a `Strategy(...)` line to `STRATEGIES` in
 - `scripts/43_loss_reduction.py` / `44_loss_reduction_read.py`: wider strikes, delta-based strikes (per-strike implied vol), VIX / move /
   richness filters, Monday wings, VIX-scaled width; three eras. Result: Friday call 1.5xS / put 1.25xS (fewer big losses, similar profit)
   and skipping the Monday trade when India VIX > 1.1x its 20-day average. Summary in results/manual/loss_reduction_summary.txt.
+
+## Sensex research (Dec 2026)
+- `scripts/45_bse_download.py`, `46_bse_build.py`: BSE derivatives bhavcopies (SENSEX options, May 2023 ->) and Sensex daily index.
+- `scripts/47_sensex_research.py` (decay map + strategy grid), `48_sensex_rank.py`, `49_sensex_holds.py` (holds with stops/wings),
+  `50_sensex_plans.py` (weekly plans, chart results/charts/sensex_plans_equity.png), `51_sensex_combo.py` (joint risk with Nifty).
+- Strategy: docs/SENSEX_STRATEGY.md. Nifty strategy: docs/NIFTY50_STRATEGY.md.
