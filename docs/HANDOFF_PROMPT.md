@@ -4,6 +4,13 @@ Paste everything below into a new chat to continue.
 
 ---
 
+## Strategy files (read these first)
+
+- **`docs/NIFTY50_STRATEGY.md`:** the current Nifty 50 strategy.
+- **`docs/SENSEX_STRATEGY.md`:** the Sensex strategy (built 12 Dec 2026). Plan B: Monday far put at 2.5×S, and a Tuesday strangle at
+  ±2.0×S from centre, both held to the Thursday expiry. Since May 2023: +12,378 points ≈ ₹2.48L at lot 20, 40 of 44 months positive,
+  worst week −₹24k. Run together with Nifty, it adds profit and reduces the combined drawdown (weekly correlation 0.1 to 0.2).
+
 ## Who I am and what we're doing
 
 I trade Nifty 50 weekly options (selling premium for decay) on HDFC Sky, with lot size **65**.
